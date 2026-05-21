@@ -1,0 +1,33 @@
+# Default: single service backed by SQLite (persisted in the ./data volume).
+#   docker compose up -d
+#   docker compose exec app claude-collab create-project "My Team"
+#   docker compose exec app claude-collab add-member my-team "Alice"
+#
+# For Postgres instead, start with the "postgres" profile and point the app at it:
+#   docker compose --profile postgres up -d
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      # Uncomment to use the bundled Postgres (requires --profile postgres):
+      # CLAUDE_COLLAB_DATABASE_URL: postgresql+psycopg://collab:collab@db:5432/claude_collab
+      CLAUDE_COLLAB_PRESENCE_TTL_MIN: "15"
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: collab
+      POSTGRES_PASSWORD: collab
+      POSTGRES_DB: claude_collab
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:

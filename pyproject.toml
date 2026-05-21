@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "claude-collab"
+version = "0.1.0"
+description = "An open-source MCP server that lets teammates using Claude Code collaborate on the same project: presence, soft file claims, async messages, and a shared knowledge base."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "claude-collab contributors" }]
+keywords = ["claude", "mcp", "collaboration", "model-context-protocol"]
+dependencies = [
+    "fastmcp>=2.3",
+    "sqlalchemy>=2.0",
+    "pydantic-settings>=2.0",
+    "typer>=0.12",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+claude-collab = "claude_collab.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/jsboeve/claude_collab"
+Repository = "https://github.com/jsboeve/claude_collab"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claude_collab"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
